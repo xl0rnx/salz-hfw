@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "date": "2026-12-10",
-  "status": "Praktische 0,1-g-Planungsprofile; keine chemische oder biologische Validierung. Zielbereiche sind Referenzen, keine Dosierfreigabe.",
+  "status": "Rechnerische Planungsprofile, nicht chemisch oder biologisch validiert.",
   "water": {
     "N": 1.536,
     "P": 0.0137,
@@ -239,12 +239,13 @@
       "eps": 0,
       "sop": 0,
       "pGoal": null,
-      "acid": 0,
+      "acid": 1.2,
       "microG": 0,
       "feG": 0,
       "ec": "Messen",
       "ph": "Messen",
-      "note": "Reine Wasserbilanz. Keine feste Säuredosis. Keine automatische Empfehlung einer Spülphase."
+      "note": "Reine Wasserbilanz. Historischer Säure-Richtwert, keine Dosierfreigabe. Keine automatische Empfehlung einer Spülphase.",
+      "acidSource": "Historischer TriPart-Richtwert"
     },
     {
       "id": "young",
@@ -255,12 +256,13 @@
       "eps": 0.4,
       "sop": 0.7,
       "pGoal": 25,
-      "acid": 0,
+      "acid": 1.2,
       "microG": 0.1,
       "feG": 0.1,
       "ec": "Nicht validiert",
       "ph": "Messen",
-      "note": "Konservativer Planungsentwurf mit geringerer Salzkonzentration. Keine direkt experimentell bestätigte Jungpflanzen-Rezeptur; keine festen Kalenderwochen oder separate Stecklings-/Keimlingsdosierung."
+      "note": "Konservativer Planungsentwurf mit geringerer Salzkonzentration. Keine direkt experimentell bestätigte Jungpflanzen-Rezeptur; keine festen Kalenderwochen oder separate Stecklings-/Keimlingsdosierung.",
+      "acidSource": "Historischer TriPart-Richtwert"
     },
     {
       "id": "veg",
@@ -271,12 +273,13 @@
       "eps": 1,
       "sop": 1.9,
       "pGoal": 30,
-      "acid": 0,
+      "acid": 1.1,
       "microG": 0.2,
       "feG": 0.1,
       "ec": "Messen",
       "ph": "5,5–6,0 (Referenz)",
-      "note": "Eigenständiges Planungsprofil: niedrigeres K gegenüber dem Altplan; N/P/K-Studie 2024 sowie Mg-Studie 2023. Ca:Mg nahe 3:1 ist eine Planungsvorgabe, kein universelles Optimum. Säuremenge tatsächlich messen."
+      "note": "Eigenständiges Planungsprofil: niedrigeres K gegenüber dem Altplan; N/P/K-Studie 2024 sowie Mg-Studie 2023. Ca:Mg nahe 3:1 ist eine Planungsvorgabe, kein universelles Optimum. Säuremenge tatsächlich messen.",
+      "acidSource": "Historischer TriPart-Messwert"
     },
     {
       "id": "gen",
@@ -287,12 +290,13 @@
       "eps": 0.7,
       "sop": 2.2,
       "pGoal": 30,
-      "acid": 0,
+      "acid": 1.2,
       "microG": 0.2,
       "feG": 0.1,
       "ec": "Messen",
       "ph": "5,8–6,0 (Referenz)",
-      "note": "Ein gemeinsames generatives Planungsprofil statt kalenderbasierter Früh-/Voll-/Spätblüte. Keine pauschale P-Erhöhung oder N-Absenkung; niedrigere Mg-Planung als vegetativ. Studien 2021–2025 zeigen unterschiedliche Optima. Ca:Mg ist ein Kompromiss, nicht exakt 3:1."
+      "note": "Ein gemeinsames generatives Planungsprofil statt kalenderbasierter Früh-/Voll-/Spätblüte. Keine pauschale P-Erhöhung oder N-Absenkung; niedrigere Mg-Planung als vegetativ. Studien 2021–2025 zeigen unterschiedliche Optima. Ca:Mg ist ein Kompromiss, nicht exakt 3:1.",
+      "acidSource": "Historischer TriPart-Richtwert"
     }
   ],
   "literature": [
@@ -538,10 +542,11 @@
     }
   },
   "designNotes": [
-    "0,1 g ist Standardauflösung, auch bei 10 L. Die Bilanz basiert auf gerundeten, nicht idealisierten Einwaagen. Die Genauigkeit einer Waage ist nicht automatisch gleich ihrer Anzeigeauflösung.",
+    "0,01 g Anzeigeauflösung; kleine Mikronährstoff-Einwaagen werden markiert. Tatsächliche Waagengenauigkeit separat prüfen.",
+    "Historische Säurewerte sind voreingestellt. Je Phase kann nach Messung ein eigener Wert lokal gespeichert werden. Bei verändertem Wasser oder Rezept erneut prüfen.",
+    "Ohne Stammlösung oder geeignetes kommerziell verdünntes Mikronährstoffprodukt bleiben kleine Einwaagen unvermeidlich. Größere Ansätze sind eine Alternative.",
     "Die alten Mn-/Zn-Referenzen bleiben sichtbar. Tenso 0,2 g / 10 L liefert 0,514–0,548 mg/L Mn und 0,106 mg/L Zn; dies ist keine bestätigte Unterversorgung. Allgemeine Hydroponikreferenzen zeigen unterschiedliche Konzentrationen. Kein Nachweis einer kulturspezifischen Vollversorgung.",
     "Keine Einzelchelate für Mn/Zn im Standard. Kein trockenes selbst verdünntes Mikronährstoffgemisch, da gleichmäßige Verteilung nicht garantiert ist.",
-    "Die Säure wird standardmäßig nicht vorgegeben. Ohne tatsächliche Säuremenge ist P nur eine vorläufige Bilanz. Säure und MKP nicht als voneinander unabhängige Dosierungen behandeln.",
     "Die neuen Phasen sind Planungsprofile, keine direkte Übertragung eines Versuches auf Steinwolle. Die Altwerte bleiben ausschließlich historisch dokumentiert.",
     "Die NPK-Bereiche sind eine aus Studien und ursprünglichen Planungsgrenzen abgeleitete Arbeitsreferenz; Ca, S und Spurenelementgrenzen sind nicht als kulturspezifische Optima experimentell bestätigt."
   ]
