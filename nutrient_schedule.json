@@ -1,7 +1,7 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "date": "2026-12-10",
-  "status": "Rechnerische Planungsprofile, nicht chemisch oder biologisch validiert.",
+  "status": "Literaturgestützte Planungsprofile, Stand 10.12.2026; nicht für dieses System validiert.",
   "water": {
     "N": 1.536,
     "P": 0.0137,
@@ -134,7 +134,7 @@
       "pack": 33,
       "link": "https://www.aquariumbemesting.nl/en/our-products/powder-do-it-yourself/trace-elements-tenso-cocktail",
       "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-tenso-cocktail/",
-      "note": "Eine professionelle Spurenelementmischung. 0,2 g / 10 L unterschreitet die alten Mn- und Zn-Referenzgrenzen rechnerisch leicht; das ist kein Nachweis eines Mangels. Die Originaldeklaration prüfen."
+      "note": "Vorläufige Spurenelementmischung. Bei den hinterlegten Ansätzen bleibt Zink unter der aktualisierten Arbeitsreferenz; Mn ebenfalls unter der bisherigen Referenz. Eine geeignete Alternative ist noch nicht bestätigt."
     },
     {
       "id": "fe",
@@ -156,7 +156,7 @@
         200
       ],
       "P": [
-        15,
+        25,
         40
       ],
       "K": [
@@ -179,11 +179,11 @@
     "gen": {
       "N": [
         160,
-        200
+        230
       ],
       "P": [
-        25,
-        40
+        30,
+        60
       ],
       "K": [
         60,
@@ -195,7 +195,7 @@
       ],
       "Mg": [
         35,
-        60
+        55
       ],
       "S": [
         47,
@@ -224,7 +224,7 @@
         0.03
       ],
       "Zn": [
-        0.12,
+        0.2,
         0.4
       ]
     }
@@ -244,7 +244,7 @@
       "feG": 0,
       "ec": "Messen",
       "ph": "Messen",
-      "note": "Reine Wasserbilanz. Historischer Säure-Richtwert, keine Dosierfreigabe. Keine automatische Empfehlung einer Spülphase.",
+      "note": "Wasserprofil ohne Düngesalze, kein experimentell belegtes universelles Bewurzelungsrezept. Säure-Richtwert nur zur Bilanz; tatsächlichen Bedarf messen.",
       "acidSource": "Historischer TriPart-Richtwert",
       "mkp": 0
     },
@@ -256,13 +256,13 @@
       "mag": 2,
       "eps": 0.4,
       "sop": 0.7,
-      "pGoal": 25,
+      "pGoal": null,
       "acid": 1.2,
       "microG": 0.1,
       "feG": 0.1,
       "ec": "Nicht validiert",
       "ph": "Messen",
-      "note": "Konservativer Planungsentwurf mit geringerer Salzkonzentration. Keine direkt experimentell bestätigte Jungpflanzen-Rezeptur; keine festen Kalenderwochen oder separate Stecklings-/Keimlingsdosierung.",
+      "note": "Niedrig konzentrierter, vorläufiger Ansatz für bewurzelte Jungpflanzen. Weingarten et al. (2024) verglichen bei aeroponischer Vermehrung EC-Stufen von 0,7–1,4 mS/cm; daraus lässt sich kein elementgenaues Steinwolle-Rezept ableiten. Keine erfundenen Makro-Zielintervalle. EC und pH messen.",
       "acidSource": "Historischer TriPart-Richtwert",
       "mkp": 0
     },
@@ -280,7 +280,7 @@
       "feG": 0.1,
       "ec": "Messen",
       "ph": "5,5–6,0 (Referenz)",
-      "note": "Eigenständiges Planungsprofil: niedrigeres K gegenüber dem Altplan; N/P/K-Studie 2024 sowie Mg-Studie 2023. Ca:Mg nahe 3:1 ist eine Planungsvorgabe, kein universelles Optimum. Säuremenge tatsächlich messen.",
+      "note": "N 160–200 und P um 30 mg/L werden von den N-, P- und Mehrfaktorversuchen gestützt. Mg liegt im in Morad & Bernstein (2023) untersuchten günstigen Bereich. Kalium ergibt sich aus der Salzbilanz; das Ca:Mg-Verhältnis ist eine weiche Vorgabe.",
       "acidSource": "Historischer TriPart-Messwert",
       "mkp": 0.06
     },
@@ -292,22 +292,22 @@
       "mag": 4.3,
       "eps": 0.7,
       "sop": 2.2,
-      "pGoal": 30,
+      "pGoal": 45,
       "acid": 1.2,
       "microG": 0.2,
       "feG": 0.1,
       "ec": "Messen",
       "ph": "5,8–6,0 (Referenz)",
-      "note": "Ein gemeinsames generatives Planungsprofil statt kalenderbasierter Früh-/Voll-/Spätblüte. Keine pauschale P-Erhöhung oder N-Absenkung; niedrigere Mg-Planung als vegetativ. Studien 2021–2025 zeigen unterschiedliche Optima. Ca:Mg ist ein Kompromiss, nicht exakt 3:1.",
+      "note": "Literaturgestütztes Arbeitsprofil: 45 mg/L P als Kompromiss zwischen den unterschiedlichen P-Versuchen (2021–2025); N-Bereich 160–230, Mg moderat, Ca:Mg als weiche Planungsvorgabe. MKP und Säure werden nach Messung gemeinsam kalibriert.",
       "acidSource": "Historischer TriPart-Richtwert",
-      "mkp": 0
+      "mkp": 0.6
     }
   ],
   "literature": [
     [
       "Saloner & Bernstein (2020)",
       "https://doi.org/10.3389/fpls.2020.572293",
-      "Ein N-Einzelfaktorversuch; das Ergebnis gilt für den getesteten Genotyp und die Bedingungen."
+      "N-Einzelfaktorversuch: 160 mg/L in der vegetativen Phase günstig."
     ],
     [
       "Saloner & Bernstein (2021)",
@@ -317,12 +317,12 @@
     [
       "Shiponi & Bernstein (2021), vegetativ",
       "https://doi.org/10.1016/j.indcrop.2020.113154",
-      "P-Reaktion im vegetativen Stadium; keine pauschale Übertragung auf andere Stadien."
+      "Schwelle für günstige vegetative Entwicklung etwa 30 mg/L P."
     ],
     [
       "Shiponi & Bernstein (2021), generativ",
       "https://doi.org/10.3389/fpls.2021.657323",
-      "P beeinflusst Pflanzenfunktion und Ionome."
+      "Günstiger Bereich 30–90 mg/L; bei 30 mg/L etwa 80 % des Maximalertrags in beiden getesteten Genotypen."
     ],
     [
       "Saloner, Sacks & Bernstein (2019)",
@@ -347,7 +347,7 @@
     [
       "Bevan, Jones & Zheng (2021)",
       "https://doi.org/10.3389/fpls.2021.764103",
-      "Response-Surface-Ansatz in DWC; Modelloptima sind systemspezifisch."
+      "DWC-Modell: günstige Bereiche N 160–230 und P 40–80 mg/L, modellierte Optima 194 und 59 mg/L; keine signifikante K-Reaktion im geprüften Bereich."
     ],
     [
       "Veazie et al. (2021), Mg",
@@ -367,7 +367,7 @@
     [
       "Morad & Bernstein (2023)",
       "https://doi.org/10.3390/plants12142676",
-      "Mg-Einzelfaktorversuch im vegetativen Stadium."
+      "Vegetativer Mg-Versuch: günstiger Bereich 35–70 mg/L."
     ],
     [
       "Westmoreland & Bugbee (2022)",
@@ -413,6 +413,21 @@
       "Predicting vegetative phase nutrient uptake (2026)",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872892/",
       "Zeitabhängige Aufnahme in der vegetativen Phase; keine Grundlage für fest vorgegebene HFW-Kalenderwochen."
+    ],
+    [
+      "Weingarten et al. (2024), Vermehrung",
+      "https://doi.org/10.3390/plants13091256",
+      "Aeroponikversuch zur Bewurzelung mit EC 0,7, 1,0 und 1,4 mS/cm; keine isolierte Bestimmung elementarer Zielwerte für Steinwolle."
+    ],
+    [
+      "Shiponi & Bernstein (2026), Zn",
+      "https://doi.org/10.1186/s42238-026-00404-0",
+      "05.03.2026: 0,05–0,1 mg/L mit geringerer Biomasse; 0,35 mg/L günstiger im untersuchten System."
+    ],
+    [
+      "Reproductive-phase nutrient replenishment (2026)",
+      "https://doi.org/10.3389/fpls.2026.1955837",
+      "Massenbilanzversuch, keine Optimierung einzelner Konzentrationen. Ausgangsrezept enthielt 60 mg/L P."
     ]
   ],
   "oldMeasurements": [
@@ -550,10 +565,13 @@
     "Reihenfolge: vollständiges Wasservolumen, Salze einzeln vollständig lösen, Calcium nicht mit konzentrierten Sulfat- oder Phosphatgemischen zusammenbringen. pH/EC nach den Salzen prüfen, pH-Down nur nach tatsächlichem Bedarf und Produktvorgaben; anschließend erneut messen. Eine Mischreihenfolge allein garantiert keine Lösungsstabilität.",
     "0,01 g Anzeigeauflösung; kleine Mikronährstoff-Einwaagen werden markiert. Tatsächliche Waagengenauigkeit separat prüfen.",
     "Ohne Stammlösung oder geeignetes kommerziell verdünntes Mikronährstoffprodukt bleiben kleine Einwaagen unvermeidlich. Größere Ansätze sind eine Alternative.",
-    "Die alten Mn-/Zn-Referenzen bleiben sichtbar. Tenso 0,2 g / 10 L liefert 0,514–0,548 mg/L Mn und 0,106 mg/L Zn; dies ist keine bestätigte Unterversorgung. Allgemeine Hydroponikreferenzen zeigen unterschiedliche Konzentrationen. Kein Nachweis einer kulturspezifischen Vollversorgung.",
     "Keine Einzelchelate für Mn/Zn im Standard. Kein trockenes selbst verdünntes Mikronährstoffgemisch, da gleichmäßige Verteilung nicht garantiert ist.",
     "Die neuen Phasen sind Planungsprofile, keine direkte Übertragung eines Versuches auf Steinwolle. Die Altwerte bleiben ausschließlich historisch dokumentiert.",
-    "Die NPK-Bereiche sind eine aus Studien und ursprünglichen Planungsgrenzen abgeleitete Arbeitsreferenz; Ca, S und Spurenelementgrenzen sind nicht als kulturspezifische Optima experimentell bestätigt."
+    "P: 2021 wurden in unterschiedlichen Versuchen günstige Bereiche von 30–90 bzw. 40–80 mg/L beschrieben; 2025 ergab sich in geschlossener Hydroponik zwischen 15 und 90 mg/L kein signifikanter Mehrertrag. 45 mg/L ist der gewählte Arbeitswert, kein aus einem einzelnen Versuch abgeleitetes Optimum.",
+    "Mg: 2023 günstiger vegetativer Bereich 35–70 mg/L; 2025 in der generativen Phase beste Ergebnisse bei 35 mg/L, Einschränkungen bei höheren Stufen. Der generative Arbeitsbereich 35–55 mg/L ist ein Planungskompromiss; Ca:Mg nicht erzwingen.",
+    "Zn: Shiponi & Bernstein (05.03.2026) fanden bei 0,05–0,1 mg/L geringere Biomasse und bei 0,35 mg/L einen günstigen Wert. Tenso allein liefert nominell 0,106 mg/L; unbekanntes Wasser-Zn wird nicht als garantiert vorhanden behandelt. Arbeitsreferenz 0,2–0,4 mg/L; die vorhandene Mikromischung erreicht sie nicht. Produktauswahl nicht endgültig.",
+    "Tenso kann nicht pauschal erhöht werden: sein Mo/Zn-Verhältnis bindet die Elemente aneinander. Kein ungeprüfter Ersatz und keine zusätzlichen Hundertstelgramm-Einwaagen eingeführt.",
+    "Ca und S: bisherige Planungsintervalle beibehalten, da die hier ausgewerteten Studien keine isolierten belastbaren universellen Optima liefern. Die 2025er Mg-Studie verwendete feste Ca- und S-Konzentrationen; diese sind keine Ca/S-Optimierungsversuche."
   ],
   "mixingOrder": [
     "mag",
