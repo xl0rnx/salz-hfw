@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "date": "2026-12-10",
-  "status": "Rechnerische Planungsentwürfe; keine praktisch validierten Rezepturen",
+  "status": "Praktische 0,1-g-Planungsprofile; keine chemische oder biologische Validierung. Zielbereiche sind Referenzen, keine Dosierfreigabe.",
   "water": {
     "N": 1.536,
     "P": 0.0137,
@@ -133,7 +133,8 @@
       "price": 3.95,
       "pack": 33,
       "link": "https://www.aquariumbemesting.nl/en/our-products/powder-do-it-yourself/trace-elements-tenso-cocktail",
-      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-tenso-cocktail/"
+      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-tenso-cocktail/",
+      "note": "Eine professionelle Spurenelementmischung. 0,2 g / 10 L unterschreitet die alten Mn- und Zn-Referenzgrenzen rechnerisch leicht; das ist kein Nachweis eines Mangels. Die Originaldeklaration prüfen."
     },
     {
       "id": "fe",
@@ -146,35 +147,291 @@
       "pack": 22,
       "link": "https://www.aquariumbemesting.nl/en/our-products/powder-do-it-yourself/iron-7-dtpa",
       "source": "https://www.aquariumbemesting.nl/en/our-products/powder-do-it-yourself/iron-7-dtpa"
-    },
-    {
-      "id": "mn",
-      "name": "Mn-EDTA 13 %",
-      "label": "13 % Mn (typisch 12,8 %)",
-      "pct": {
-        "Mn": 13
-      },
-      "price": 5.99,
-      "pack": 50,
-      "estimate": true,
-      "link": "https://phygenera.de/Mn-EDTA-Mangan-EDTA-50-g",
-      "source": "https://phygenera.de/Mn-EDTA-Mangan-EDTA-50-g"
-    },
-    {
-      "id": "zn",
-      "name": "Zn-EDTA 14,5 %",
-      "label": "14,5 % Zn minimum",
-      "pct": {
-        "Zn": 14.5
-      },
-      "price": 6.19,
-      "pack": 50,
-      "estimate": true,
-      "link": "https://phygenera.de/Zn-EDTA-Zink-EDTA-50-g",
-      "source": "https://phygenera.de/Zn-EDTA-Zink-EDTA-50-g"
     }
   ],
   "ranges": {
+    "veg": {
+      "N": [
+        160,
+        200
+      ],
+      "P": [
+        15,
+        40
+      ],
+      "K": [
+        60,
+        175
+      ],
+      "Ca": [
+        45,
+        180
+      ],
+      "Mg": [
+        35,
+        70
+      ],
+      "S": [
+        47,
+        89
+      ]
+    },
+    "gen": {
+      "N": [
+        160,
+        200
+      ],
+      "P": [
+        25,
+        40
+      ],
+      "K": [
+        60,
+        175
+      ],
+      "Ca": [
+        45,
+        190
+      ],
+      "Mg": [
+        35,
+        60
+      ],
+      "S": [
+        47,
+        180
+      ]
+    },
+    "micro": {
+      "B": [
+        0.1,
+        0.5
+      ],
+      "Cu": [
+        0.02,
+        0.19
+      ],
+      "Fe": [
+        1.2,
+        4
+      ],
+      "Mn": [
+        0.6,
+        1
+      ],
+      "Mo": [
+        0.01,
+        0.03
+      ],
+      "Zn": [
+        0.12,
+        0.4
+      ]
+    }
+  },
+  "phases": [
+    {
+      "id": "water",
+      "name": "Nur Wasser / unbewurzelt",
+      "range": null,
+      "ca": 0,
+      "mag": 0,
+      "eps": 0,
+      "sop": 0,
+      "pGoal": null,
+      "acid": 0,
+      "microG": 0,
+      "feG": 0,
+      "ec": "Messen",
+      "ph": "Messen",
+      "note": "Reine Wasserbilanz. Keine feste Säuredosis. Keine automatische Empfehlung einer Spülphase."
+    },
+    {
+      "id": "young",
+      "name": "Jungpflanze · bewurzelt",
+      "range": null,
+      "ca": 2.1,
+      "mag": 2,
+      "eps": 0.4,
+      "sop": 0.7,
+      "pGoal": 25,
+      "acid": 0,
+      "microG": 0.1,
+      "feG": 0.1,
+      "ec": "Nicht validiert",
+      "ph": "Messen",
+      "note": "Konservativer Planungsentwurf mit geringerer Salzkonzentration. Keine direkt experimentell bestätigte Jungpflanzen-Rezeptur; keine festen Kalenderwochen oder separate Stecklings-/Keimlingsdosierung."
+    },
+    {
+      "id": "veg",
+      "name": "Vegetative Phase",
+      "range": "veg",
+      "ca": 7.2,
+      "mag": 4.7,
+      "eps": 1,
+      "sop": 1.9,
+      "pGoal": 30,
+      "acid": 0,
+      "microG": 0.2,
+      "feG": 0.1,
+      "ec": "Messen",
+      "ph": "5,5–6,0 (Referenz)",
+      "note": "Eigenständiges Planungsprofil: niedrigeres K gegenüber dem Altplan; N/P/K-Studie 2024 sowie Mg-Studie 2023. Ca:Mg nahe 3:1 ist eine Planungsvorgabe, kein universelles Optimum. Säuremenge tatsächlich messen."
+    },
+    {
+      "id": "gen",
+      "name": "Generative Phase",
+      "range": "gen",
+      "ca": 7.2,
+      "mag": 4.3,
+      "eps": 0.7,
+      "sop": 2.2,
+      "pGoal": 30,
+      "acid": 0,
+      "microG": 0.2,
+      "feG": 0.1,
+      "ec": "Messen",
+      "ph": "5,8–6,0 (Referenz)",
+      "note": "Ein gemeinsames generatives Planungsprofil statt kalenderbasierter Früh-/Voll-/Spätblüte. Keine pauschale P-Erhöhung oder N-Absenkung; niedrigere Mg-Planung als vegetativ. Studien 2021–2025 zeigen unterschiedliche Optima. Ca:Mg ist ein Kompromiss, nicht exakt 3:1."
+    }
+  ],
+  "literature": [
+    [
+      "Saloner & Bernstein (2020)",
+      "https://doi.org/10.3389/fpls.2020.572293",
+      "Ein N-Einzelfaktorversuch; das Ergebnis gilt für den getesteten Genotyp und die Bedingungen."
+    ],
+    [
+      "Saloner & Bernstein (2021)",
+      "https://doi.org/10.1016/j.indcrop.2021.113516",
+      "N-Versorgung beeinflusst Wachstum und chemische Zusammensetzung."
+    ],
+    [
+      "Shiponi & Bernstein (2021), vegetativ",
+      "https://doi.org/10.1016/j.indcrop.2020.113154",
+      "P-Reaktion im vegetativen Stadium; keine pauschale Übertragung auf andere Stadien."
+    ],
+    [
+      "Shiponi & Bernstein (2021), generativ",
+      "https://doi.org/10.3389/fpls.2021.657323",
+      "P beeinflusst Pflanzenfunktion und Ionome."
+    ],
+    [
+      "Saloner, Sacks & Bernstein (2019)",
+      "https://doi.org/10.3389/fpls.2019.01369",
+      "K-Reaktionen können genotypabhängig sein."
+    ],
+    [
+      "Saloner & Bernstein (2022), K",
+      "https://doi.org/10.3390/agronomy12051242",
+      "K-Versorgung beeinflusst Pflanzenfunktion; keine universelle Zielkonzentration."
+    ],
+    [
+      "Zheng (2022), Handbook",
+      "https://doi.org/10.1201/9781003150442",
+      "Weiterführende Literatur; hier nicht vollständig ausgewertet."
+    ],
+    [
+      "Cockson et al. (2020)",
+      "https://doi.org/10.3390/app10217875",
+      "P und Reproduktion; keine generelle Rechtfertigung für hohe P-Zufuhr."
+    ],
+    [
+      "Bevan, Jones & Zheng (2021)",
+      "https://doi.org/10.3389/fpls.2021.764103",
+      "Response-Surface-Ansatz in DWC; Modelloptima sind systemspezifisch."
+    ],
+    [
+      "Veazie et al. (2021), Mg",
+      "https://doi.org/10.61611/2688-5182.1018",
+      "Weiterführende Literatur; nicht vollständig ausgewertet."
+    ],
+    [
+      "Wei et al. (2023)",
+      "https://doi.org/10.1080/15440478.2022.2159605",
+      "Industriehanf; nicht vollständig ausgewertet."
+    ],
+    [
+      "Veazie et al. (2021), P",
+      "https://www.ijiset.com/",
+      "Bibliographischer Hinweis aus Altprojekt; Einzelartikel hier nicht verifiziert."
+    ],
+    [
+      "Morad & Bernstein (2023)",
+      "https://doi.org/10.3390/plants12142676",
+      "Mg-Einzelfaktorversuch im vegetativen Stadium."
+    ],
+    [
+      "Westmoreland & Bugbee (2022)",
+      "https://doi.org/10.3389/fpls.2022.1015652",
+      "Erhöhte P-Zufuhr erhöhte P-Verluste ohne Verbesserung von Ertrag oder Qualität im untersuchten System."
+    ],
+    [
+      "Saloner & Bernstein (2022), N-Form",
+      "https://doi.org/10.3389/fpls.2022.830224",
+      "N-Form spielt eine Rolle; hoher Ammoniumanteil war nachteilig."
+    ],
+    [
+      "Response Surface Analysis (2024)",
+      "https://doi.org/10.3389/fpls.2024.1501484",
+      "Vegetativ: Autoren empfehlen 160–200 mg/L N, 30 mg/L P und 60 mg/L K für die untersuchten Bedingungen; Wechselwirkungen und Genotyp beachten."
+    ],
+    [
+      "Hershkowitz, Westmoreland & Bugbee (2025)",
+      "https://doi.org/10.3389/fpls.2025.1433985",
+      "Im untersuchten geschlossenen DWC kein Vorteil höherer P- und EC-Stufen; keine direkte Übertragung auf HFW."
+    ],
+    [
+      "Morad & Bernstein (2025)",
+      "https://pubmed.ncbi.nlm.nih.gov/41372974/",
+      "Getestete Mg-Stufen 2–140 mg/L; 35 mg/L war in diesem Versuch optimal, 70–140 mg/L beeinträchtigte die reproduktive Biomasse."
+    ],
+    [
+      "University of Missouri Extension",
+      "https://extension.missouri.edu/publications/g6984",
+      "Wasseranalyse, Löslichkeit, Ausfällungen und pH."
+    ],
+    [
+      "Penn State Extension",
+      "https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes",
+      "Nährstoffberechnung, Chelate und Mischbarkeit."
+    ],
+    [
+      "Nutrient Solution for Hydroponics – Referenzrezepturen",
+      "https://doi.org/10.5772/intechopen.101604",
+      "Vergleicht etablierte allgemeine Hydroponikrezepturen; Mn und Zn variieren, keine kulturspezifische Mangelschwelle."
+    ],
+    [
+      "Predicting vegetative phase nutrient uptake (2026)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872892/",
+      "Zeitabhängige Aufnahme in der vegetativen Phase; keine Grundlage für fest vorgegebene HFW-Kalenderwochen."
+    ]
+  ],
+  "oldMeasurements": [
+    {
+      "phase": "Keimling",
+      "volume": 10,
+      "EC": 0.525,
+      "note": "EC vor Säure; Altplan"
+    },
+    {
+      "phase": "Vegetativ",
+      "volume": 10,
+      "EC": 1.838,
+      "acid": 1.1,
+      "pH": 5.84,
+      "note": "Alte TriPart-Rezeptur; keine Messung der Salzvariante"
+    },
+    {
+      "phase": "Frühe Blüte",
+      "volume": 16,
+      "EC": 1.963,
+      "acid": 1.9,
+      "pH": 5.7,
+      "note": "EC vor Säure; alte TriPart-Rezeptur"
+    }
+  ],
+  "originalRanges": {
     "veg": {
       "N": [
         160,
@@ -280,267 +537,12 @@
       ]
     }
   },
-  "phases": [
-    {
-      "id": "unrooted",
-      "name": "Steckling · unbewurzelt",
-      "range": null,
-      "ca": 0,
-      "mag": 0,
-      "eps": 0,
-      "sop": 0,
-      "pGoal": null,
-      "acid": 1.2,
-      "micro": 0,
-      "ec": "Alt: ca. 0,21 (nicht gemessen)",
-      "ph": "5,8",
-      "note": "Altplan: nur pH-korrigiertes Wasser; Nährstoffe aus Wasser und Säure werden trotzdem bilanziert."
-    },
-    {
-      "id": "cutting",
-      "name": "Steckling · bewurzelt",
-      "range": null,
-      "ca": 0.85,
-      "mag": 1,
-      "eps": 0.5,
-      "sop": 0.35,
-      "pGoal": null,
-      "acid": 1.2,
-      "micro": 0.3,
-      "ec": "Alt: 0,4–0,6",
-      "ph": "5,5–6,0",
-      "note": "Schwacher rechnerischer Ansatz, keine validierten Zielbereiche für diese Phase."
-    },
-    {
-      "id": "seed1",
-      "name": "Keimling · W1–2",
-      "range": null,
-      "ca": 0.8,
-      "mag": 0.9,
-      "eps": 0.55,
-      "sop": 0.3,
-      "pGoal": null,
-      "acid": 1.2,
-      "micro": 0.3,
-      "ec": "Alt: 0,4–0,6",
-      "ph": "5,5–6,0",
-      "note": "Schwacher rechnerischer Ansatz; keine Übertragung der Erwachsenen-Zielbereiche."
-    },
-    {
-      "id": "seed2",
-      "name": "Jungpflanze · W3–4",
-      "range": null,
-      "ca": 2,
-      "mag": 1.9,
-      "eps": 0.4,
-      "sop": 0.7,
-      "pGoal": null,
-      "acid": 1.2,
-      "micro": 0.55,
-      "ec": "Alt: 0,7–0,9",
-      "ph": "5,5–6,0",
-      "note": "Übergangsprofil; Spurenelemente bewusst skaliert, nicht als validierte Bedarfswerte ausgeben."
-    },
-    {
-      "id": "veg",
-      "name": "Vegetativ",
-      "range": "veg",
-      "ca": 7.4,
-      "mag": 4.65,
-      "eps": 1.1,
-      "sop": 3.2,
-      "pGoal": 35,
-      "acid": 1.1,
-      "micro": 1,
-      "ec": "Alt: 1,7–1,9",
-      "ph": "5,5–6,0",
-      "note": "Planungsentwurf mit N am unteren Ende des vorgegebenen Bereichs. P-Ziel umfasst die Säure."
-    },
-    {
-      "id": "early",
-      "name": "Frühe Blüte",
-      "range": "gen",
-      "ca": 7.3,
-      "mag": 4.65,
-      "eps": 1.05,
-      "sop": 3,
-      "pGoal": 45,
-      "acid": 1.2,
-      "micro": 1,
-      "ec": "Alt: 1,9–2,1",
-      "ph": "5,8–6,0",
-      "note": "Moderates P-Ziel statt pauschal hoher P-Versorgung; keine kulturspezifische Validierung."
-    },
-    {
-      "id": "bloom",
-      "name": "Vollblüte",
-      "range": "gen",
-      "ca": 7.5,
-      "mag": 4.8,
-      "eps": 1,
-      "sop": 3,
-      "pGoal": 50,
-      "acid": 1.2,
-      "micro": 1,
-      "ec": "Alt: 1,7–2,0",
-      "ph": "5,8–6,0",
-      "note": "P-Ziel bewusst unter früher geplanten 65 mg/L. Ca:Mg nahe 3:1 erzwingt einen Kompromiss mit N und Mg."
-    },
-    {
-      "id": "late",
-      "name": "Spätblüte",
-      "range": "late",
-      "ca": 5.4,
-      "mag": 3,
-      "eps": 1.48,
-      "sop": 2.3,
-      "pGoal": 40,
-      "acid": 1.2,
-      "micro": 1,
-      "ec": "Alt: 1,0–1,4",
-      "ph": "5,8–6,0",
-      "note": "Reduziertes N entspricht dem Wunsch aus dem Altprojekt; ein Ertrags- oder Qualitätsvorteil ist nicht nachgewiesen."
-    },
-    {
-      "id": "water",
-      "name": "Nur Wasser · optional",
-      "range": null,
-      "ca": 0,
-      "mag": 0,
-      "eps": 0,
-      "sop": 0,
-      "pGoal": null,
-      "acid": 1.2,
-      "micro": 0,
-      "ec": "Nicht vorhersagbar",
-      "ph": "Messen",
-      "note": "Reines Ausgangswasser plus Säure; kein Nachweis eines Vorteils einer Spülphase. Auch hier enthält das Wasser bereits Nährstoffe."
-    }
-  ],
-  "literature": [
-    [
-      "Saloner & Bernstein (2020)",
-      "https://doi.org/10.3389/fpls.2020.572293",
-      "Ein N-Einzelfaktorversuch; das Ergebnis gilt für den getesteten Genotyp und die Bedingungen."
-    ],
-    [
-      "Saloner & Bernstein (2021)",
-      "https://doi.org/10.1016/j.indcrop.2021.113516",
-      "N-Versorgung beeinflusst Wachstum und chemische Zusammensetzung."
-    ],
-    [
-      "Shiponi & Bernstein (2021), vegetativ",
-      "https://doi.org/10.1016/j.indcrop.2020.113154",
-      "P-Reaktion im vegetativen Stadium; keine pauschale Übertragung auf andere Stadien."
-    ],
-    [
-      "Shiponi & Bernstein (2021), generativ",
-      "https://doi.org/10.3389/fpls.2021.657323",
-      "P beeinflusst Pflanzenfunktion und Ionome."
-    ],
-    [
-      "Saloner, Sacks & Bernstein (2019)",
-      "https://doi.org/10.3389/fpls.2019.01369",
-      "K-Reaktionen können genotypabhängig sein."
-    ],
-    [
-      "Saloner & Bernstein (2022), K",
-      "https://doi.org/10.3390/agronomy12051242",
-      "K-Versorgung beeinflusst Pflanzenfunktion; keine universelle Zielkonzentration."
-    ],
-    [
-      "Zheng (2022), Handbook",
-      "https://doi.org/10.1201/9781003150442",
-      "Weiterführende Literatur; hier nicht vollständig ausgewertet."
-    ],
-    [
-      "Cockson et al. (2020)",
-      "https://doi.org/10.3390/app10217875",
-      "P und Reproduktion; keine generelle Rechtfertigung für hohe P-Zufuhr."
-    ],
-    [
-      "Bevan, Jones & Zheng (2021)",
-      "https://doi.org/10.3389/fpls.2021.764103",
-      "Response-Surface-Ansatz in DWC; Modelloptima sind systemspezifisch."
-    ],
-    [
-      "Veazie et al. (2021), Mg",
-      "https://doi.org/10.61611/2688-5182.1018",
-      "Weiterführende Literatur; nicht vollständig ausgewertet."
-    ],
-    [
-      "Wei et al. (2023)",
-      "https://doi.org/10.1080/15440478.2022.2159605",
-      "Industriehanf; nicht vollständig ausgewertet."
-    ],
-    [
-      "Veazie et al. (2021), P",
-      "https://www.ijiset.com/",
-      "Bibliographischer Hinweis aus Altprojekt; Einzelartikel hier nicht verifiziert."
-    ],
-    [
-      "Morad & Bernstein (2023)",
-      "https://doi.org/10.3390/plants12142676",
-      "Mg-Einzelfaktorversuch im vegetativen Stadium."
-    ],
-    [
-      "Westmoreland & Bugbee (2022)",
-      "https://doi.org/10.3389/fpls.2022.1015652",
-      "Erhöhte P-Zufuhr erhöhte P-Verluste ohne Verbesserung von Ertrag oder Qualität im untersuchten System."
-    ],
-    [
-      "Saloner & Bernstein (2022), N-Form",
-      "https://doi.org/10.3389/fpls.2022.830224",
-      "N-Form spielt eine Rolle; hoher Ammoniumanteil war nachteilig."
-    ],
-    [
-      "Response Surface Analysis (2024)",
-      "https://doi.org/10.3389/fpls.2024.1501484",
-      "Mehrfaktorversuch im vegetativen Stadium; Nährstoffinteraktionen beachten."
-    ],
-    [
-      "Hershkowitz, Westmoreland & Bugbee (2025)",
-      "https://doi.org/10.3389/fpls.2025.1433985",
-      "Kein Ertrags- oder Qualitätsgewinn durch höhere P- oder EC-Stufen im getesteten geschlossenen DWC-System."
-    ],
-    [
-      "Morad & Bernstein (2025)",
-      "https://pubmed.ncbi.nlm.nih.gov/41372974/",
-      "Generativer Mg-Versuch: Überversorgung kann Pflanzenfunktion und reproduktive Biomasse beeinträchtigen."
-    ],
-    [
-      "University of Missouri Extension",
-      "https://extension.missouri.edu/publications/g6984",
-      "Wasseranalyse, Löslichkeit, Ausfällungen und pH."
-    ],
-    [
-      "Penn State Extension",
-      "https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes",
-      "Nährstoffberechnung, Chelate und Mischbarkeit."
-    ]
-  ],
-  "oldMeasurements": [
-    {
-      "phase": "Keimling",
-      "volume": 10,
-      "EC": 0.525,
-      "note": "EC vor Säure; Altplan"
-    },
-    {
-      "phase": "Vegetativ",
-      "volume": 10,
-      "EC": 1.838,
-      "acid": 1.1,
-      "pH": 5.84,
-      "note": "Alte TriPart-Rezeptur; keine Messung der Salzvariante"
-    },
-    {
-      "phase": "Frühe Blüte",
-      "volume": 16,
-      "EC": 1.963,
-      "acid": 1.9,
-      "pH": 5.7,
-      "note": "EC vor Säure; alte TriPart-Rezeptur"
-    }
+  "designNotes": [
+    "0,1 g ist Standardauflösung, auch bei 10 L. Die Bilanz basiert auf gerundeten, nicht idealisierten Einwaagen. Die Genauigkeit einer Waage ist nicht automatisch gleich ihrer Anzeigeauflösung.",
+    "Die alten Mn-/Zn-Referenzen bleiben sichtbar. Tenso 0,2 g / 10 L liefert 0,514–0,548 mg/L Mn und 0,106 mg/L Zn; dies ist keine bestätigte Unterversorgung. Allgemeine Hydroponikreferenzen zeigen unterschiedliche Konzentrationen. Kein Nachweis einer kulturspezifischen Vollversorgung.",
+    "Keine Einzelchelate für Mn/Zn im Standard. Kein trockenes selbst verdünntes Mikronährstoffgemisch, da gleichmäßige Verteilung nicht garantiert ist.",
+    "Die Säure wird standardmäßig nicht vorgegeben. Ohne tatsächliche Säuremenge ist P nur eine vorläufige Bilanz. Säure und MKP nicht als voneinander unabhängige Dosierungen behandeln.",
+    "Die neuen Phasen sind Planungsprofile, keine direkte Übertragung eines Versuches auf Steinwolle. Die Altwerte bleiben ausschließlich historisch dokumentiert.",
+    "Die NPK-Bereiche sind eine aus Studien und ursprünglichen Planungsgrenzen abgeleitete Arbeitsreferenz; Ca, S und Spurenelementgrenzen sind nicht als kulturspezifische Optima experimentell bestätigt."
   ]
 }
