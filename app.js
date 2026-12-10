@@ -19,7 +19,7 @@ const pair=p=>{const q=calibrations[p.id];return q&&[q.acid,q.mkp].every(x=>Numb
 const acidSource=p=>calibrations[p.id]===pair(p)?"Gespeicherte Kalibrierung":"Vorläufige Ausgangswerte";
 const phase=()=>data.phases.find(p=>p.id===$("phase").value)||data.phases[0];
 function initial(){
- calibrations=load("calibrationPairsV1",{});if(!calibrations||typeof calibrations!=="object"||Array.isArray(calibrations))calibrations={};
+ const oldPairs=load("calibrationPairsV1",{});const preserved=oldPairs&&typeof oldPairs==="object"?Object.fromEntries(Object.entries(oldPairs).filter(([id])=>id!=="gen")):{};calibrations=load("calibrationPairsV2",preserved);if(!calibrations||typeof calibrations!=="object"||Array.isArray(calibrations))calibrations={};
  water={...data.water,...load("water",{})};known=load("known",[]).filter(k=>keys.includes(k));prices=load("prices",{});
  $("phase").innerHTML=data.phases.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
  $("phase").value=data.phases.some(p=>p.id===load("phase","veg"))?load("phase","veg"):"veg";
@@ -48,7 +48,7 @@ function render(){
   $("acid-source").textContent=(edited?"Ungespeicherte Änderung":acidSource(p))+" · MKP und pH-Down fest gekoppelt gespeichert, aber unabhängig berechnet. pH-Down bleibt ein Mess-Richtwert.";
   if(r.ranges.P&&r.totals.P>r.ranges.P[1])warns.push("P liegt über dem Planungsbereich. Die Rezeptur bleibt unverändert; bei einer Korrektur neu kalibrieren.");
   const outside=r.assessments.filter(a=>["low","high","uncertain"].includes(a.status)&&(acidKnown||a.k!=="P"));
-  if(outside.length)warns.push("Abweichung oder Unsicherheit gegenüber Planungsreferenz: "+outside.map(a=>a.k).join(", ")+". Mn und Zn: alte Referenzwerte, keine bestätigten Mangelschwellen.");
+  if(outside.length)warns.push("Abweichung oder Unsicherheit gegenüber Planungsreferenz: "+outside.map(a=>a.k).join(", ")+". Mn: bisherige Referenz. Zn: aktualisierte Arbeitsreferenz nach Studie 2026; Produktauswahl noch offen.");
 
   if(r.rows.some(a=>a.planned>0&&a.grams===0))warns.push("Mindestens eine Einwaage fällt durch die Waagenrundung auf null. Größeren Ansatz wählen.");
   const tiny=r.rows.filter(a=>["micro","fe"].includes(a.id)&&a.planned>0&&a.grams<.1);
@@ -120,8 +120,8 @@ function bind(){
  $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)});
  $("phase-table").addEventListener("click",e=>{const b=e.target.closest("[data-select-phase]");if(b){$("phase").value=b.dataset.selectPhase;resetPhase();showTab("rechner")}});
  $("phase").addEventListener("change",resetPhase);$("reset-phase").addEventListener("click",resetPhase);
- $("save-acid").addEventListener("click",()=>{const a=num("acid"),k=num("mkp");if(![a,k].every(x=>Number.isFinite(x)&&x>=0)||$("manual").checked){$("feedback").textContent="Gültige Werte eingeben und manuellen Modus beenden.";return}calibrations[phase().id]={acid:a,mkp:k};save("calibrationPairsV1",calibrations);render();$("feedback").textContent="MKP und pH-Down gemeinsam für diese Phase gespeichert."});
- $("reset-acid").addEventListener("click",()=>{delete calibrations[phase().id];save("calibrationPairsV1",calibrations);resetPhase();$("feedback").textContent="Ausgangswerte wiederhergestellt."});
+ $("save-acid").addEventListener("click",()=>{const a=num("acid"),k=num("mkp");if(![a,k].every(x=>Number.isFinite(x)&&x>=0)||$("manual").checked){$("feedback").textContent="Gültige Werte eingeben und manuellen Modus beenden.";return}calibrations[phase().id]={acid:a,mkp:k};save("calibrationPairsV2",calibrations);render();$("feedback").textContent="MKP und pH-Down gemeinsam für diese Phase gespeichert."});
+ $("reset-acid").addEventListener("click",()=>{delete calibrations[phase().id];save("calibrationPairsV2",calibrations);resetPhase();$("feedback").textContent="Ausgangswerte wiederhergestellt."});
  function volumeChanged(){render()}
  $("volume").addEventListener("input",volumeChanged);$("vol-buttons").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b){$("volume").value=b.dataset.l;volumeChanged()}});
  ["acid","mkp","density","strength","mn"].forEach(id=>$(id).addEventListener("change",render));
