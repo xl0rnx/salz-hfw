@@ -41,12 +41,15 @@ function selfTest(data){
  test(calculate(data,p,{mkp:.5}).totals.P>a.totals.P,"Manuell geändertes MKP");
  test(calculate(data,p,{mnPct:2.74}).totals.Mn>a.totals.Mn,"Mn-Deklaration");
  test(a.assessments.find(x=>x.k==="Mo").unknown,"Unbekannter Wasserwert");
- test(a.totals.Mn<data.ranges.micro.Mn[0]&&a.totals.Zn<data.ranges.micro.Zn[0],"Alte Referenzabweichungen sichtbar");
+ test(a.totals.Mn<data.ranges.micro.Mn[0]&&a.totals.Zn<data.ranges.micro.Zn[0],"Offene Mn-/Zn-Referenzabweichungen sichtbar");
  test(calculate(data,p,{L:1,step:.01}).rows.every(r=>close(r.grams*100,Math.round(r.grams*100))),"Waagenrundung");
  test(calculate(data,p,{water:{N:10}}).totals.N>a.totals.N,"Wasseränderung");
  test(calculate(data,p,{override:{ca:0}}).totals.Ca<a.totals.Ca,"Manuelle Einwaage");
  test(calculate(data,p,{acid:1,acidPrice:10,acidPack:100}).acidCost>0,"Säurekosten");
  let rejected=false;try{calculate(data,p,{L:0})}catch{rejected=true}test(rejected,"Ungültiges Volumen");
+ const gp=data.phases.find(p=>p.id==="gen"),gr=calculate(data,gp);
+ test(Math.abs(gr.totals.P-gp.pGoal)<.12,"Generatives P-Arbeitsziel");
+ test(gr.totals.Zn<data.ranges.micro.Zn[0],"Offene Zn-Lücke");
  const steps=mixingSteps(data,a);test(steps[0].id==="water"&&steps.at(-1).id==="final"&&steps.at(-2).id==="acid","Wasser zuerst, pH-Down nach Salzen");
  test(steps.filter(s=>data.mixingOrder.includes(s.id)).map(s=>s.id).join(",")===data.mixingOrder.filter(id=>a.rows.find(r=>r.id===id).grams>0).join(","),"Mischreihenfolge");
  return n;
