@@ -56,7 +56,7 @@ function render(){
   $("warnings").innerHTML=warns.map(s=>`<div class="note">${esc(s)}</div>`).join("");
   const macros=r.assessments.filter(a=>["N","P","K","Ca","Mg","S"].includes(a.k)&&a.range);
   const hits=macros.filter(a=>a.status==="ok").length;
-  $("kpis").innerHTML=[kpi("Ca:Mg",fmt(r.ratio,3)+":1","Massenverhältnis"),kpi("P aus Säure",acidKnown?fmt(r.acidP,2)+" mg/L":"offen",acidKnown?fmt(r.acidML,3)+" ml im Ansatz":"Säurewert eingeben"),kpi("Nitrat-N / NH₄-N",fmt(r.no3,2)+" / "+fmt(r.nh4,2),"mg/L · deklarierte N-Formen"),kpi("Kosten / Ansatz",eur(r.costWithAcid),"Salze "+eur(r.cost)),kpi("Kosten / 100 L",eur(r.costWithAcid*100/r.L),"Ohne Versand / Wasser"),kpi("EC / pH","Messen","Keine Modellprognose")].join("");
+  $("kpis").innerHTML=[kpi("Ca:Mg",fmt(r.ratio,3)+":1","Massenverhältnis"),kpi("P aus Säure",acidKnown?fmt(r.acidP,2)+" mg/L":"offen",acidKnown?fmt(r.acidML,3)+" ml im Ansatz":"Säurewert eingeben"),kpi("Nitrat-N / NH₄-N",fmt(r.no3,2)+" / "+fmt(r.nh4,2),"mg/L · deklarierte N-Formen"),kpi("Kosten / Ansatz",eur(r.costWithAcid),acidKnown?"Salze "+eur(r.cost):"Vorläufig, ohne MKP/Säure"),kpi("Kosten / 100 L",eur(r.costWithAcid*100/r.L),"Ohne Versand / Wasser"),kpi("EC / pH","Messen","Keine Modellprognose")].join("");
   if(!$("manual").checked||!$("doses").querySelector("input")){
    $("doses").innerHTML=r.rows.map(a=>{const s=data.salts.find(s=>s.id===a.id);return row([esc(s.name),$("manual").checked?`<input type="number" aria-label="${esc(s.name)} in g pro 10 L" data-dose="${esc(a.id)}" min="0" step=".1" value="${a.g10.toFixed(3)}">`:(a.id==="mkp"&&!acidKnown?"offen":fmt(a.g10,2)),`<strong>${a.id==="mkp"&&!acidKnown?"offen":fmt(a.grams,1)}</strong>`,eur(a.cost)])}).join("");
   }else{
@@ -68,12 +68,12 @@ function render(){
    const val=k==="P"&&!acidKnown?"offen":a.unknown? "≥ "+fmt(a.v,digits):a.high>a.v?fmt(a.v,digits)+"–<"+fmt(a.high,digits):fmt(a.v,digits);
    const target=a.range?a.range.map(x=>fmt(x,4)).join("–"):"–";
    const bar=a.range?`<div class="bar" title="Skala bis ${a.range[1]} mg/L"><i class="${a.status}" style="width:${Math.min(100,a.v/a.range[1]*100)}%"></i></div>`:"–";
-   return row([esc(k+" · "+names[k]),esc(waterLabel(k,r.water[k])),fmt(r.added[k]??0,digits),`<strong>${esc(val)}</strong>`,target,`<span class="${classes[a.status]}">${labels[a.status]}</span>`,bar]);
+   return row([esc(k+" · "+names[k]),esc(waterLabel(k,r.water[k])),fmt(r.added[k]??0,digits),`<strong>${esc(val)}</strong>`,target,k==="P"&&!acidKnown?"Säurebilanz offen":`<span class="${classes[a.status]}">${labels[a.status]}</span>`,k==="P"&&!acidKnown?"–":bar]);
   }).join("");
   $("macro-summary").innerHTML="<table><thead><tr><th>Makronährstoff</th><th>mg/L</th><th>Planungsbereich</th></tr></thead><tbody>"+["N","P","K","Ca","Mg","S"].map(k=>row([esc(names[k]),k==="P"&&!acidKnown?"offen":fmt(r.totals[k],1),r.ranges[k]?r.ranges[k].map(x=>fmt(x)).join("–"):"–"])).join("")+"</tbody></table>";
   renderPhaseTable();renderShop();save("mn",$("mn").value);
   $("m-phase").value=p.id;$("m-volume").value=r.L;$("m-acid").value=acidKnown?+r.acidML.toFixed(4):"";
- }catch(e){last=null;$("error").hidden=false;$("error").textContent=e.message;$("kpis").innerHTML="";$("nutrients").innerHTML="";$("warnings").innerHTML="";if(!$("manual").checked)$("doses").innerHTML="";}
+ }catch(e){last=null;$("error").hidden=false;$("error").textContent=e.message;$("kpis").innerHTML="";$("nutrients").innerHTML="";$("warnings").innerHTML="";$("macro-summary").innerHTML="";if(!$("manual").checked)$("doses").innerHTML="";}
 }
 function waterLabel(k,v){
  if(known.includes(k))return fmt(v,4);
