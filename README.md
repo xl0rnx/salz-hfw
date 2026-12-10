@@ -1,37 +1,15 @@
-# Salz-HFW v1.1.0
+# Salz-HFW v1.2.0
 
-Statische, responsive Website für eine transparente mineralische Nährstoffbilanz. Keine Stammlösungen, kein Backend. Die Profile sind rechnerische Entwürfe, nicht chemisch oder biologisch validiert.
+Website: https://xl0rnx.github.io/salz-hfw/
 
-## Änderungen
+Normaler Betrieb: Phase und Volumen wählen. Einwaagen in 0,01-g-Schritten; kleine Mikronährstoffmengen werden gesondert markiert. Größere Ansätze sind eine Alternative ohne Stammlösung.
 
-- Vier Profile: Wasser, bewurzelte Jungpflanze (provisorisch), vegetative und generative Phase. Keine unbelegte Unterteilung nach Kalenderwochen.
-- Sieben Salze; keine zusätzlichen Mn-/Zn-Einzelchelate. Mangan und Zink unterschreiten die alten Referenzgrenzen leicht, ausdrücklich sichtbar. Allgemeine Hydroponikreferenzen sind kein Nachweis einer kulturspezifischen Vollversorgung.
-- Einwaagen in 0,1-g-Schritten, auch bei 10 L. Keine Hundertstelgramm-Dosierung. Die tatsächliche Waagengenauigkeit ist zu prüfen.
-- Säurefeld zunächst leer: P und MKP bleiben offen. Erst nach Eingabe einer bekannten oder ausdrücklich angenommenen Säuremenge wird eine P-Bilanz erstellt. Keine automatische pH-Dosierung.
-- Kompakte Einwaagen und Makroübersicht; erweiterte Einstellungen, vollständige Nährstoffbilanz, Dosiermatrix und Literatur ausklappbar.
-- Alte TriPart-Messwerte nur als Historie, keine EC-Prognose.
-- Wasseranalyse, Preise, Kosten, manuelle Einwaagen und lokales Messprotokoll mit CSV-/JSON-Export erhalten.
+Säure und P-Ziel sind voreingestellt. Säurewerte stammen aus historischen TriPart-Messungen/Richtwerten, nicht aus Tests der Salzvariante. Beim ersten Ansatz messen und unter erweiterten Einstellungen je Phase speichern. Werte bleiben lokal und skalieren mit dem Volumen. Bei verändertem Wasser oder Rezept erneut messen. Keine automatische pH-Dosierung.
 
-## Bedienung
+Vier Planungsprofile; keine chemische oder biologische Validierung. Die alten Mn-/Zn-Referenzen bleiben sichtbar. Produkte, Wasserwerte, Kosten, Quellen, Messprotokoll und Exportfunktionen bleiben erhalten.
 
-[GitHub Pages](https://xl0rnx.github.io/salz-hfw/). Lokal: `python -m http.server 8000`, dann http://localhost:8000. Direktes Öffnen per file:// kann JSON blockieren.
+## Technische Struktur
 
-Phase und Volumen wählen, Säuremenge eingeben, Einwaagen und Bilanz prüfen. Unbekannte Wasserbestandteile und Abweichungen beachten. Die JSON-Datei dokumentiert Referenzen und Annahmen. Produktetiketten und Sicherheitsdatenblätter prüfen. Nährstoffbilanz ersetzt keine Messung der Lösungsstabilität oder biologischen Eignung.
+index.html ist ein vollständig eigenständiger Build mit eingebetteten Daten und Skripten. Quelldateien: template.html, app.js, calculator.js, nutrient_schedule.json. Nach Änderungen node build.js ausführen und index.html committen. node test.js prüft die Massenbilanz. GitHub Pages verwendet main/root. CI prüft nur Berechnungen und Build.
 
-## Dateien
-
-- index.html: Oberfläche
-- app.js: Browserlogik und Export
-- calculator.js: Massenbilanz und Selbsttests
-- nutrient_schedule.json: Wasser, Produkte, Profile, Quellen
-- test.js: Rechentests
-
-`node test.js` führt die Selbsttests aus.
-
-## Veröffentlichung
-
-GitHub Pages ist manuell auf Deploy from a branch / main / root eingerichtet. Der Workflow testet nur JavaScript und Berechnungen und versucht nicht selbst zu deployen.
-
-## Datenschutz
-
-Wasserwerte, Preise, Auswahl und Messprotokoll bleiben im lokalen Browserspeicher. Keine externen Skripte oder Tracking.
+Einstellungen und Messwerte bleiben lokal im Browser. Keine externen Skripte oder Tracking.
