@@ -5,7 +5,7 @@ function calculate(data,phase,options={}){
  if(strength>100)throw Error("Säurekonzentration maximal 100 %");
  const water={...data.water,...options.water};Object.entries(water).forEach(([k,v])=>valid(v,"Wasser "+k));
  const acidP=acid*density*strength/100*data.acid.molarRatio*100,goal=options.goal===undefined?phase.pGoal:options.goal;if(goal!==null)valid(goal,"P-Ziel");
- const g={ca:phase.ca,mag:phase.mag,eps:phase.eps,sop:phase.sop,mkp:goal===null?0:Math.max(0,(goal-water.P-acidP)/data.salts.find(s=>s.id==="mkp").pct.P),micro:phase.microG,fe:phase.feG,...options.override};
+ const g={ca:phase.ca,mag:phase.mag,eps:phase.eps,sop:phase.sop,mkp:valid(options.mkp??phase.mkp,"MKP je 10 L"),micro:phase.microG,fe:phase.feG,...options.override};
  const totals={...water,P:water.P+acidP},added={P:acidP},rows=[];let nh4=0,cost=0;
  const step=options.step??.01;if(step!==0)valid(step,"Waagenauflösung",true);
  for(const s of data.salts){
@@ -33,10 +33,12 @@ function selfTest(data){
   test(a.rows.every(r=>close(r.grams*100,Math.round(r.grams*100))),"0,01-g-Schritte "+p.id);
   test(close(a.nh4+a.no3,a.totals.N),"N-Bilanz "+p.id);
   test(Object.entries(a.ranges).filter(([k])=>["N","P","K","Ca","Mg","S"].includes(k)).every(([k,[lo,hi]])=>a.totals[k]>=lo&&a.totals[k]<=hi),"Makro-Planungsbereiche "+p.id);
-  if(p.pGoal!==null)test(Math.abs(a.totals.P-Math.max(p.pGoal,a.acidP+a.water.P))<=.114,"Gerundete P-Bilanz "+p.id);
+  test(close(a.totals.P,a.water.P+a.acidP+a.rows.find(r=>r.id==="mkp").grams*data.salts.find(s=>s.id==="mkp").pct.P),"P-Massenbilanz "+p.id);
+  test(close(calculate(data,p,{acid:p.acid+1}).rows.find(r=>r.id==="mkp").grams,a.rows.find(r=>r.id==="mkp").grams),"MKP unabhängig von Säure "+p.id);
  }
  const p=data.phases.find(p=>p.id==="veg"),a=calculate(data,p),h=calculate(data,p,{acid:2});
- test(h.acidExceeds&&h.rows.find(r=>r.id==="mkp").grams===0,"Säureüberschuss");
+ test(h.acidExceeds&&h.totals.P>a.totals.P&&h.rows.find(r=>r.id==="mkp").grams===a.rows.find(r=>r.id==="mkp").grams,"Säureüberschuss ohne Rezeptänderung");
+ test(calculate(data,p,{mkp:.5}).totals.P>a.totals.P,"Manuell geändertes MKP");
  test(calculate(data,p,{mnPct:2.74}).totals.Mn>a.totals.Mn,"Mn-Deklaration");
  test(a.assessments.find(x=>x.k==="Mo").unknown,"Unbekannter Wasserwert");
  test(a.totals.Mn<data.ranges.micro.Mn[0]&&a.totals.Zn<data.ranges.micro.Zn[0],"Alte Referenzabweichungen sichtbar");
@@ -45,6 +47,16 @@ function selfTest(data){
  test(calculate(data,p,{override:{ca:0}}).totals.Ca<a.totals.Ca,"Manuelle Einwaage");
  test(calculate(data,p,{acid:1,acidPrice:10,acidPack:100}).acidCost>0,"Säurekosten");
  let rejected=false;try{calculate(data,p,{L:0})}catch{rejected=true}test(rejected,"Ungültiges Volumen");
+ const steps=mixingSteps(data,a);test(steps[0].id==="water"&&steps.at(-1).id==="final"&&steps.at(-2).id==="acid","Wasser zuerst, pH-Down nach Salzen");
+ test(steps.filter(s=>data.mixingOrder.includes(s.id)).map(s=>s.id).join(",")===data.mixingOrder.filter(id=>a.rows.find(r=>r.id===id).grams>0).join(","),"Mischreihenfolge");
  return n;
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={calculate,selfTest};else globalThis.SalzCalc={calculate,selfTest};
+function mixingSteps(data,r){
+ const steps=[{id:"water",name:"Wasser",amount:r.L,unit:"L",note:"Gesamtes Wasservolumen vorlegen."}];
+ for(const id of data.mixingOrder){const s=data.salts.find(s=>s.id===id),v=r.rows.find(x=>x.id===id);if(!s||!v)throw Error("Unbekannter Mischschritt "+id);if(v.grams>0)steps.push({id,name:s.name,amount:v.grams,unit:"g",note:"Vollständig lösen, bevor das nächste Salz folgt."});}
+ steps.push({id:"check",name:"EC und pH messen",amount:null,unit:"",note:"Erst nach vollständiger Auflösung aller Salze."});
+ steps.push({id:"acid",name:"pH-Down",amount:r.acidML,unit:"ml",note:"Nur Richtwert; tatsächlichen Bedarf messen, Hersteller- und Sicherheitshinweise beachten."});
+ steps.push({id:"final",name:"Abschlusskontrolle",amount:null,unit:"",note:"Durchmischen, pH/EC erneut messen und auf Trübung achten."});
+ return steps;
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={calculate,selfTest,mixingSteps};else globalThis.SalzCalc={calculate,selfTest,mixingSteps};
