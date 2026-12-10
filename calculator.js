@@ -7,7 +7,7 @@ function calculate(data,phase,options={}){
  const acidP=acid*density*strength/100*data.acid.molarRatio*100,goal=options.goal===undefined?phase.pGoal:options.goal;if(goal!==null)valid(goal,"P-Ziel");
  const g={ca:phase.ca,mag:phase.mag,eps:phase.eps,sop:phase.sop,mkp:goal===null?0:Math.max(0,(goal-water.P-acidP)/data.salts.find(s=>s.id==="mkp").pct.P),micro:phase.microG,fe:phase.feG,...options.override};
  const totals={...water,P:water.P+acidP},added={P:acidP},rows=[];let nh4=0,cost=0;
- const step=options.step??.1;if(step!==0)valid(step,"Waagenauflösung",true);
+ const step=options.step??.01;if(step!==0)valid(step,"Waagenauflösung",true);
  for(const s of data.salts){
   const planned=valid(g[s.id]??0,s.name)*L/10,grams=step?+(Math.round(planned/step)*step).toFixed(8):planned;
   const pct={...s.pct};if(s.id==="micro")pct.Mn=valid(options.mnPct??s.pct.Mn,"Mn-Deklaration");
@@ -30,17 +30,17 @@ function selfTest(data){
  for(const p of data.phases){
   const a=calculate(data,p),b=calculate(data,p,{L:100,step:0}),c=calculate(data,p,{step:0});
   test(close(c.totals.N,b.totals.N)&&close(c.cost*10,b.cost),"Volumenskalierung "+p.id);
-  test(a.rows.every(r=>close(r.grams*10,Math.round(r.grams*10))),"0,1-g-Schritte "+p.id);
+  test(a.rows.every(r=>close(r.grams*100,Math.round(r.grams*100))),"0,01-g-Schritte "+p.id);
   test(close(a.nh4+a.no3,a.totals.N),"N-Bilanz "+p.id);
   test(Object.entries(a.ranges).filter(([k])=>["N","P","K","Ca","Mg","S"].includes(k)).every(([k,[lo,hi]])=>a.totals[k]>=lo&&a.totals[k]<=hi),"Makro-Planungsbereiche "+p.id);
-  if(p.pGoal!==null)test(Math.abs(a.totals.P-p.pGoal)<=1.135,"Gerundete P-Bilanz "+p.id);
+  if(p.pGoal!==null)test(Math.abs(a.totals.P-Math.max(p.pGoal,a.acidP+a.water.P))<=.114,"Gerundete P-Bilanz "+p.id);
  }
  const p=data.phases.find(p=>p.id==="veg"),a=calculate(data,p),h=calculate(data,p,{acid:2});
  test(h.acidExceeds&&h.rows.find(r=>r.id==="mkp").grams===0,"Säureüberschuss");
  test(calculate(data,p,{mnPct:2.74}).totals.Mn>a.totals.Mn,"Mn-Deklaration");
  test(a.assessments.find(x=>x.k==="Mo").unknown,"Unbekannter Wasserwert");
  test(a.totals.Mn<data.ranges.micro.Mn[0]&&a.totals.Zn<data.ranges.micro.Zn[0],"Alte Referenzabweichungen sichtbar");
- test(calculate(data,p,{L:1,step:.1}).rows.every(r=>close(r.grams*10,Math.round(r.grams*10))),"Waagenrundung");
+ test(calculate(data,p,{L:1,step:.01}).rows.every(r=>close(r.grams*100,Math.round(r.grams*100))),"Waagenrundung");
  test(calculate(data,p,{water:{N:10}}).totals.N>a.totals.N,"Wasseränderung");
  test(calculate(data,p,{override:{ca:0}}).totals.Ca<a.totals.Ca,"Manuelle Einwaage");
  test(calculate(data,p,{acid:1,acidPrice:10,acidPack:100}).acidCost>0,"Säurekosten");
