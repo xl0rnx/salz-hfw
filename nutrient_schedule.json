@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "date": "2026-12-10",
   "status": "Rechnerische Planungsprofile, nicht chemisch oder biologisch validiert.",
   "water": {
@@ -47,20 +47,6 @@
     "notes": "Dichte 1,4 g/ml aus Altprojekt, nicht chargenbezogen bestätigt. Säuremenge ist ein Bilanzwert, keine pH-Dosierempfehlung."
   },
   "salts": [
-    {
-      "id": "ca",
-      "name": "YaraTera Calcinit",
-      "label": "15,5 % N · 26 % CaO",
-      "pct": {
-        "N": 15.5,
-        "Ca": 18.58
-      },
-      "nh4": 1.1,
-      "price": 4.98,
-      "pack": 1000,
-      "link": "https://www.duengerexperte.de/de/YaraTera-Calcinit.html?combi_id=186",
-      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-calcinit/"
-    },
     {
       "id": "mag",
       "name": "Haifa MAG",
@@ -116,6 +102,20 @@
       "estimate": true,
       "link": "https://www.duengerexperte.de/de/monokaliumphosphat-mkp-.html",
       "source": "https://www.haifa-group.com/haifa-mkp"
+    },
+    {
+      "id": "ca",
+      "name": "YaraTera Calcinit",
+      "label": "15,5 % N · 26 % CaO",
+      "pct": {
+        "N": 15.5,
+        "Ca": 18.58
+      },
+      "nh4": 1.1,
+      "price": 4.98,
+      "pack": 1000,
+      "link": "https://www.duengerexperte.de/de/YaraTera-Calcinit.html?combi_id=186",
+      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-calcinit/"
     },
     {
       "id": "micro",
@@ -245,7 +245,8 @@
       "ec": "Messen",
       "ph": "Messen",
       "note": "Reine Wasserbilanz. Historischer Säure-Richtwert, keine Dosierfreigabe. Keine automatische Empfehlung einer Spülphase.",
-      "acidSource": "Historischer TriPart-Richtwert"
+      "acidSource": "Historischer TriPart-Richtwert",
+      "mkp": 0
     },
     {
       "id": "young",
@@ -262,7 +263,8 @@
       "ec": "Nicht validiert",
       "ph": "Messen",
       "note": "Konservativer Planungsentwurf mit geringerer Salzkonzentration. Keine direkt experimentell bestätigte Jungpflanzen-Rezeptur; keine festen Kalenderwochen oder separate Stecklings-/Keimlingsdosierung.",
-      "acidSource": "Historischer TriPart-Richtwert"
+      "acidSource": "Historischer TriPart-Richtwert",
+      "mkp": 0
     },
     {
       "id": "veg",
@@ -279,7 +281,8 @@
       "ec": "Messen",
       "ph": "5,5–6,0 (Referenz)",
       "note": "Eigenständiges Planungsprofil: niedrigeres K gegenüber dem Altplan; N/P/K-Studie 2024 sowie Mg-Studie 2023. Ca:Mg nahe 3:1 ist eine Planungsvorgabe, kein universelles Optimum. Säuremenge tatsächlich messen.",
-      "acidSource": "Historischer TriPart-Messwert"
+      "acidSource": "Historischer TriPart-Messwert",
+      "mkp": 0.06
     },
     {
       "id": "gen",
@@ -296,7 +299,8 @@
       "ec": "Messen",
       "ph": "5,8–6,0 (Referenz)",
       "note": "Ein gemeinsames generatives Planungsprofil statt kalenderbasierter Früh-/Voll-/Spätblüte. Keine pauschale P-Erhöhung oder N-Absenkung; niedrigere Mg-Planung als vegetativ. Studien 2021–2025 zeigen unterschiedliche Optima. Ca:Mg ist ein Kompromiss, nicht exakt 3:1.",
-      "acidSource": "Historischer TriPart-Richtwert"
+      "acidSource": "Historischer TriPart-Richtwert",
+      "mkp": 0
     }
   ],
   "literature": [
@@ -542,12 +546,27 @@
     }
   },
   "designNotes": [
+    "MKP und Säure werden als festes Paar pro Phase hinterlegt. Änderungen an der Säure verändern nur die Bilanz, niemals automatisch die Salzmenge. Nach einer Änderung der Rezeptur erneut messen und erst dann gemeinsam speichern.",
+    "Reihenfolge: vollständiges Wasservolumen, Salze einzeln vollständig lösen, Calcium nicht mit konzentrierten Sulfat- oder Phosphatgemischen zusammenbringen. pH/EC nach den Salzen prüfen, pH-Down nur nach tatsächlichem Bedarf und Produktvorgaben; anschließend erneut messen. Eine Mischreihenfolge allein garantiert keine Lösungsstabilität.",
     "0,01 g Anzeigeauflösung; kleine Mikronährstoff-Einwaagen werden markiert. Tatsächliche Waagengenauigkeit separat prüfen.",
-    "Historische Säurewerte sind voreingestellt. Je Phase kann nach Messung ein eigener Wert lokal gespeichert werden. Bei verändertem Wasser oder Rezept erneut prüfen.",
     "Ohne Stammlösung oder geeignetes kommerziell verdünntes Mikronährstoffprodukt bleiben kleine Einwaagen unvermeidlich. Größere Ansätze sind eine Alternative.",
     "Die alten Mn-/Zn-Referenzen bleiben sichtbar. Tenso 0,2 g / 10 L liefert 0,514–0,548 mg/L Mn und 0,106 mg/L Zn; dies ist keine bestätigte Unterversorgung. Allgemeine Hydroponikreferenzen zeigen unterschiedliche Konzentrationen. Kein Nachweis einer kulturspezifischen Vollversorgung.",
     "Keine Einzelchelate für Mn/Zn im Standard. Kein trockenes selbst verdünntes Mikronährstoffgemisch, da gleichmäßige Verteilung nicht garantiert ist.",
     "Die neuen Phasen sind Planungsprofile, keine direkte Übertragung eines Versuches auf Steinwolle. Die Altwerte bleiben ausschließlich historisch dokumentiert.",
     "Die NPK-Bereiche sind eine aus Studien und ursprünglichen Planungsgrenzen abgeleitete Arbeitsreferenz; Ca, S und Spurenelementgrenzen sind nicht als kulturspezifische Optima experimentell bestätigt."
+  ],
+  "mixingOrder": [
+    "mag",
+    "eps",
+    "sop",
+    "mkp",
+    "ca",
+    "micro",
+    "fe"
+  ],
+  "mixingSources": [
+    "https://extension.missouri.edu/publications/g6984",
+    "https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes",
+    "https://www.greenwaybiotech.com/blogs/gardening-articles/how-to-mix-hydroponic-nutrients"
   ]
 }
