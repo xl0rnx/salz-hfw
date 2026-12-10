@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check calculator.js && node --check app.js && node test.js
+      - run: node --check calculator.js && node --check app.js && node test.js && node build.js && git diff --exit-code -- index.html
