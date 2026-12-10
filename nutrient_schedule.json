@@ -1,0 +1,546 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-10",
+  "status": "Rechnerische Planungsentwürfe; keine praktisch validierten Rezepturen",
+  "water": {
+    "N": 1.536,
+    "P": 0.0137,
+    "K": 3.1,
+    "Ca": 31.7,
+    "Mg": 1.1,
+    "S": 1.636,
+    "B": 0,
+    "Cu": 0,
+    "Fe": 0.005,
+    "Mn": 0,
+    "Mo": 0,
+    "Zn": 0,
+    "Na": 3.6,
+    "Cl": 9.7,
+    "Si": 6.23
+  },
+  "waterMeta": {
+    "sample": "25.03.2026",
+    "report": "20.04.2026",
+    "EC": 0.2,
+    "pH": 8,
+    "HCO3": 93.1,
+    "alkalinity": 1.53,
+    "hardness": 4.7,
+    "unknown": [
+      "Cu",
+      "Mo",
+      "Zn",
+      "Ni"
+    ],
+    "upper": {
+      "B": 0.05,
+      "Mn": 0.002
+    },
+    "note": "N aus Nitrat; Ammonium unter Nachweisgrenze. P aus Gesamtphosphat, S aus Sulfat. Unbekannte bzw. unter Bestimmungsgrenze liegende Werte werden nicht als nachgewiesene Null interpretiert."
+  },
+  "acid": {
+    "name": "Advanced Hydroponics pH Down Bloom",
+    "massFraction": 0.59,
+    "density": 1.4,
+    "molarRatio": 0.31607434159516823,
+    "notes": "Dichte 1,4 g/ml aus Altprojekt, nicht chargenbezogen bestätigt. Säuremenge ist ein Bilanzwert, keine pH-Dosierempfehlung."
+  },
+  "salts": [
+    {
+      "id": "ca",
+      "name": "YaraTera Calcinit",
+      "label": "15,5 % N · 26 % CaO",
+      "pct": {
+        "N": 15.5,
+        "Ca": 18.58
+      },
+      "nh4": 1.1,
+      "price": 4.98,
+      "pack": 1000,
+      "link": "https://www.duengerexperte.de/de/YaraTera-Calcinit.html?combi_id=186",
+      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-calcinit/"
+    },
+    {
+      "id": "mag",
+      "name": "Haifa MAG",
+      "label": "11 % N · 9,6 % Mg (typisch)",
+      "pct": {
+        "N": 11,
+        "Mg": 9.6
+      },
+      "nh4": 0,
+      "price": 15.08,
+      "pack": 5000,
+      "link": "https://www.duengerexperte.de/de/haifa-mag-magnesiumnitrat.html?combi_id=8",
+      "source": "https://www.haifa-group.com/magnisal%E2%84%A2"
+    },
+    {
+      "id": "eps",
+      "name": "OBI Bittersalz",
+      "label": "16 % MgO · 13 % S",
+      "pct": {
+        "Mg": 9.65,
+        "S": 13
+      },
+      "price": 0,
+      "pack": 5000,
+      "link": "https://www.obi.de/p/1576081/bittersalz-5-kg",
+      "source": "https://bilder.obi.de/74b400cf-edd3-4a94-93a7-a8f90306a157/document.pdf",
+      "note": "Vorhanden; 0 € bedeutet keine zusätzlichen Anschaffungskosten, nicht tatsächlicher Wiederbeschaffungspreis. Keine Hydroponik-Reinheitsgarantie."
+    },
+    {
+      "id": "sop",
+      "name": "Haifa SOP Bio",
+      "label": "51 % K₂O · 46 % SO₃ (Händler)",
+      "pct": {
+        "K": 42.34,
+        "S": 18.42
+      },
+      "price": 6.41,
+      "pack": 1000,
+      "estimate": true,
+      "link": "https://www.duengerexperte.de/de/kaliumsulfat-wasserloeslich-bio.html",
+      "source": "https://www.haifa-group.com/haifa-sop-bio-0"
+    },
+    {
+      "id": "mkp",
+      "name": "Haifa MKP",
+      "label": "0–52–34",
+      "pct": {
+        "P": 22.69,
+        "K": 28.22
+      },
+      "price": 8.57,
+      "pack": 1000,
+      "estimate": true,
+      "link": "https://www.duengerexperte.de/de/monokaliumphosphat-mkp-.html",
+      "source": "https://www.haifa-group.com/haifa-mkp"
+    },
+    {
+      "id": "micro",
+      "name": "Yara Tenso Cocktail",
+      "label": "B 0,52 · Cu 0,53 · Fe 3,84 · Mn variabel · Mo 0,13 · Zn 0,53 %",
+      "pct": {
+        "Ca": 2.57,
+        "B": 0.52,
+        "Cu": 0.53,
+        "Fe": 3.84,
+        "Mn": 2.57,
+        "Mo": 0.13,
+        "Zn": 0.53
+      },
+      "price": 3.95,
+      "pack": 33,
+      "link": "https://www.aquariumbemesting.nl/en/our-products/powder-do-it-yourself/trace-elements-tenso-cocktail",
+      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-tenso-cocktail/"
+    },
+    {
+      "id": "fe",
+      "name": "Fe-DTPA 7 %",
+      "label": "7 % Fe",
+      "pct": {
+        "Fe": 7
+      },
+      "price": 3.95,
+      "pack": 22,
+      "link": "https://www.aquariumbemesting.nl/en/our-products/powder-do-it-yourself/iron-7-dtpa",
+      "source": "https://www.aquariumbemesting.nl/en/our-products/powder-do-it-yourself/iron-7-dtpa"
+    },
+    {
+      "id": "mn",
+      "name": "Mn-EDTA 13 %",
+      "label": "13 % Mn (typisch 12,8 %)",
+      "pct": {
+        "Mn": 13
+      },
+      "price": 5.99,
+      "pack": 50,
+      "estimate": true,
+      "link": "https://phygenera.de/Mn-EDTA-Mangan-EDTA-50-g",
+      "source": "https://phygenera.de/Mn-EDTA-Mangan-EDTA-50-g"
+    },
+    {
+      "id": "zn",
+      "name": "Zn-EDTA 14,5 %",
+      "label": "14,5 % Zn minimum",
+      "pct": {
+        "Zn": 14.5
+      },
+      "price": 6.19,
+      "pack": 50,
+      "estimate": true,
+      "link": "https://phygenera.de/Zn-EDTA-Zink-EDTA-50-g",
+      "source": "https://phygenera.de/Zn-EDTA-Zink-EDTA-50-g"
+    }
+  ],
+  "ranges": {
+    "veg": {
+      "N": [
+        160,
+        230
+      ],
+      "P": [
+        15,
+        40
+      ],
+      "K": [
+        60,
+        200
+      ],
+      "Ca": [
+        45,
+        180
+      ],
+      "Mg": [
+        35,
+        75
+      ],
+      "S": [
+        47,
+        89
+      ]
+    },
+    "gen": {
+      "N": [
+        160,
+        230
+      ],
+      "P": [
+        25,
+        90
+      ],
+      "K": [
+        60,
+        200
+      ],
+      "Ca": [
+        45,
+        190
+      ],
+      "Mg": [
+        35,
+        75
+      ],
+      "S": [
+        47,
+        180
+      ]
+    },
+    "late": {
+      "N": [
+        100,
+        160
+      ],
+      "P": [
+        25,
+        90
+      ],
+      "K": [
+        60,
+        200
+      ],
+      "Ca": [
+        45,
+        190
+      ],
+      "Mg": [
+        35,
+        75
+      ],
+      "S": [
+        47,
+        180
+      ]
+    },
+    "micro": {
+      "B": [
+        0.1,
+        0.5
+      ],
+      "Cu": [
+        0.02,
+        0.19
+      ],
+      "Fe": [
+        1.2,
+        4
+      ],
+      "Mn": [
+        0.6,
+        1
+      ],
+      "Mo": [
+        0.01,
+        0.03
+      ],
+      "Zn": [
+        0.12,
+        0.4
+      ]
+    }
+  },
+  "phases": [
+    {
+      "id": "unrooted",
+      "name": "Steckling · unbewurzelt",
+      "range": null,
+      "ca": 0,
+      "mag": 0,
+      "eps": 0,
+      "sop": 0,
+      "pGoal": null,
+      "acid": 1.2,
+      "micro": 0,
+      "ec": "Alt: ca. 0,21 (nicht gemessen)",
+      "ph": "5,8",
+      "note": "Altplan: nur pH-korrigiertes Wasser; Nährstoffe aus Wasser und Säure werden trotzdem bilanziert."
+    },
+    {
+      "id": "cutting",
+      "name": "Steckling · bewurzelt",
+      "range": null,
+      "ca": 0.85,
+      "mag": 1,
+      "eps": 0.5,
+      "sop": 0.35,
+      "pGoal": null,
+      "acid": 1.2,
+      "micro": 0.3,
+      "ec": "Alt: 0,4–0,6",
+      "ph": "5,5–6,0",
+      "note": "Schwacher rechnerischer Ansatz, keine validierten Zielbereiche für diese Phase."
+    },
+    {
+      "id": "seed1",
+      "name": "Keimling · W1–2",
+      "range": null,
+      "ca": 0.8,
+      "mag": 0.9,
+      "eps": 0.55,
+      "sop": 0.3,
+      "pGoal": null,
+      "acid": 1.2,
+      "micro": 0.3,
+      "ec": "Alt: 0,4–0,6",
+      "ph": "5,5–6,0",
+      "note": "Schwacher rechnerischer Ansatz; keine Übertragung der Erwachsenen-Zielbereiche."
+    },
+    {
+      "id": "seed2",
+      "name": "Jungpflanze · W3–4",
+      "range": null,
+      "ca": 2,
+      "mag": 1.9,
+      "eps": 0.4,
+      "sop": 0.7,
+      "pGoal": null,
+      "acid": 1.2,
+      "micro": 0.55,
+      "ec": "Alt: 0,7–0,9",
+      "ph": "5,5–6,0",
+      "note": "Übergangsprofil; Spurenelemente bewusst skaliert, nicht als validierte Bedarfswerte ausgeben."
+    },
+    {
+      "id": "veg",
+      "name": "Vegetativ",
+      "range": "veg",
+      "ca": 7.4,
+      "mag": 4.65,
+      "eps": 1.1,
+      "sop": 3.2,
+      "pGoal": 35,
+      "acid": 1.1,
+      "micro": 1,
+      "ec": "Alt: 1,7–1,9",
+      "ph": "5,5–6,0",
+      "note": "Planungsentwurf mit N am unteren Ende des vorgegebenen Bereichs. P-Ziel umfasst die Säure."
+    },
+    {
+      "id": "early",
+      "name": "Frühe Blüte",
+      "range": "gen",
+      "ca": 7.3,
+      "mag": 4.65,
+      "eps": 1.05,
+      "sop": 3,
+      "pGoal": 45,
+      "acid": 1.2,
+      "micro": 1,
+      "ec": "Alt: 1,9–2,1",
+      "ph": "5,8–6,0",
+      "note": "Moderates P-Ziel statt pauschal hoher P-Versorgung; keine kulturspezifische Validierung."
+    },
+    {
+      "id": "bloom",
+      "name": "Vollblüte",
+      "range": "gen",
+      "ca": 7.5,
+      "mag": 4.8,
+      "eps": 1,
+      "sop": 3,
+      "pGoal": 50,
+      "acid": 1.2,
+      "micro": 1,
+      "ec": "Alt: 1,7–2,0",
+      "ph": "5,8–6,0",
+      "note": "P-Ziel bewusst unter früher geplanten 65 mg/L. Ca:Mg nahe 3:1 erzwingt einen Kompromiss mit N und Mg."
+    },
+    {
+      "id": "late",
+      "name": "Spätblüte",
+      "range": "late",
+      "ca": 5.4,
+      "mag": 3,
+      "eps": 1.48,
+      "sop": 2.3,
+      "pGoal": 40,
+      "acid": 1.2,
+      "micro": 1,
+      "ec": "Alt: 1,0–1,4",
+      "ph": "5,8–6,0",
+      "note": "Reduziertes N entspricht dem Wunsch aus dem Altprojekt; ein Ertrags- oder Qualitätsvorteil ist nicht nachgewiesen."
+    },
+    {
+      "id": "water",
+      "name": "Nur Wasser · optional",
+      "range": null,
+      "ca": 0,
+      "mag": 0,
+      "eps": 0,
+      "sop": 0,
+      "pGoal": null,
+      "acid": 1.2,
+      "micro": 0,
+      "ec": "Nicht vorhersagbar",
+      "ph": "Messen",
+      "note": "Reines Ausgangswasser plus Säure; kein Nachweis eines Vorteils einer Spülphase. Auch hier enthält das Wasser bereits Nährstoffe."
+    }
+  ],
+  "literature": [
+    [
+      "Saloner & Bernstein (2020)",
+      "https://doi.org/10.3389/fpls.2020.572293",
+      "Ein N-Einzelfaktorversuch; das Ergebnis gilt für den getesteten Genotyp und die Bedingungen."
+    ],
+    [
+      "Saloner & Bernstein (2021)",
+      "https://doi.org/10.1016/j.indcrop.2021.113516",
+      "N-Versorgung beeinflusst Wachstum und chemische Zusammensetzung."
+    ],
+    [
+      "Shiponi & Bernstein (2021), vegetativ",
+      "https://doi.org/10.1016/j.indcrop.2020.113154",
+      "P-Reaktion im vegetativen Stadium; keine pauschale Übertragung auf andere Stadien."
+    ],
+    [
+      "Shiponi & Bernstein (2021), generativ",
+      "https://doi.org/10.3389/fpls.2021.657323",
+      "P beeinflusst Pflanzenfunktion und Ionome."
+    ],
+    [
+      "Saloner, Sacks & Bernstein (2019)",
+      "https://doi.org/10.3389/fpls.2019.01369",
+      "K-Reaktionen können genotypabhängig sein."
+    ],
+    [
+      "Saloner & Bernstein (2022), K",
+      "https://doi.org/10.3390/agronomy12051242",
+      "K-Versorgung beeinflusst Pflanzenfunktion; keine universelle Zielkonzentration."
+    ],
+    [
+      "Zheng (2022), Handbook",
+      "https://doi.org/10.1201/9781003150442",
+      "Weiterführende Literatur; hier nicht vollständig ausgewertet."
+    ],
+    [
+      "Cockson et al. (2020)",
+      "https://doi.org/10.3390/app10217875",
+      "P und Reproduktion; keine generelle Rechtfertigung für hohe P-Zufuhr."
+    ],
+    [
+      "Bevan, Jones & Zheng (2021)",
+      "https://doi.org/10.3389/fpls.2021.764103",
+      "Response-Surface-Ansatz in DWC; Modelloptima sind systemspezifisch."
+    ],
+    [
+      "Veazie et al. (2021), Mg",
+      "https://doi.org/10.61611/2688-5182.1018",
+      "Weiterführende Literatur; nicht vollständig ausgewertet."
+    ],
+    [
+      "Wei et al. (2023)",
+      "https://doi.org/10.1080/15440478.2022.2159605",
+      "Industriehanf; nicht vollständig ausgewertet."
+    ],
+    [
+      "Veazie et al. (2021), P",
+      "https://www.ijiset.com/",
+      "Bibliographischer Hinweis aus Altprojekt; Einzelartikel hier nicht verifiziert."
+    ],
+    [
+      "Morad & Bernstein (2023)",
+      "https://doi.org/10.3390/plants12142676",
+      "Mg-Einzelfaktorversuch im vegetativen Stadium."
+    ],
+    [
+      "Westmoreland & Bugbee (2022)",
+      "https://doi.org/10.3389/fpls.2022.1015652",
+      "Erhöhte P-Zufuhr erhöhte P-Verluste ohne Verbesserung von Ertrag oder Qualität im untersuchten System."
+    ],
+    [
+      "Saloner & Bernstein (2022), N-Form",
+      "https://doi.org/10.3389/fpls.2022.830224",
+      "N-Form spielt eine Rolle; hoher Ammoniumanteil war nachteilig."
+    ],
+    [
+      "Response Surface Analysis (2024)",
+      "https://doi.org/10.3389/fpls.2024.1501484",
+      "Mehrfaktorversuch im vegetativen Stadium; Nährstoffinteraktionen beachten."
+    ],
+    [
+      "Hershkowitz, Westmoreland & Bugbee (2025)",
+      "https://doi.org/10.3389/fpls.2025.1433985",
+      "Kein Ertrags- oder Qualitätsgewinn durch höhere P- oder EC-Stufen im getesteten geschlossenen DWC-System."
+    ],
+    [
+      "Morad & Bernstein (2025)",
+      "https://pubmed.ncbi.nlm.nih.gov/41372974/",
+      "Generativer Mg-Versuch: Überversorgung kann Pflanzenfunktion und reproduktive Biomasse beeinträchtigen."
+    ],
+    [
+      "University of Missouri Extension",
+      "https://extension.missouri.edu/publications/g6984",
+      "Wasseranalyse, Löslichkeit, Ausfällungen und pH."
+    ],
+    [
+      "Penn State Extension",
+      "https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes",
+      "Nährstoffberechnung, Chelate und Mischbarkeit."
+    ]
+  ],
+  "oldMeasurements": [
+    {
+      "phase": "Keimling",
+      "volume": 10,
+      "EC": 0.525,
+      "note": "EC vor Säure; Altplan"
+    },
+    {
+      "phase": "Vegetativ",
+      "volume": 10,
+      "EC": 1.838,
+      "acid": 1.1,
+      "pH": 5.84,
+      "note": "Alte TriPart-Rezeptur; keine Messung der Salzvariante"
+    },
+    {
+      "phase": "Frühe Blüte",
+      "volume": 16,
+      "EC": 1.963,
+      "acid": 1.9,
+      "pH": 5.7,
+      "note": "EC vor Säure; alte TriPart-Rezeptur"
+    }
+  ]
+}
